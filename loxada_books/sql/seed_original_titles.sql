@@ -1,0 +1,2 @@
+-- Intentionally empty: no sample manga or light novel titles are included.
+-- Add your own catalog entries and digital assets after deployment.

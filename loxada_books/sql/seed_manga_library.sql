@@ -1,0 +1,2 @@
+-- Intentionally empty: no sample manga titles, chapters, or page images are included.
+-- Add your own manga catalog and chapter content after deployment.

@@ -1,0 +1,2 @@
+-- Shopping cart for the Shopee-style checkout flow. Safe to run repeatedly.
+CREATE TABLE IF NOT EXISTS cart_items(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_id BIGINT UNSIGNED NOT NULL,product_id BIGINT UNSIGNED NOT NULL,edition ENUM('physical','digital') NOT NULL DEFAULT 'physical',quantity INT NOT NULL DEFAULT 1,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,UNIQUE KEY uq_cart_line(user_id,product_id,edition),FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE) ENGINE=InnoDB;
