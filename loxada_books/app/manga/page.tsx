@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import { createClient } from '@/lib/supabase/server';
+export const dynamic='force-dynamic';
+export default async function MangaPage(){const sb=await createClient();const {data}=await sb.from('manga_series').select('id,title,slug,genre,cover_path,synopsis').eq('publication_status','published').order('created_at',{ascending:false});return <><div className="page-head"><p className="eyebrow">THE MANGA SHELF</p><h1>Manga</h1><p>Explore published manga series from Loxada creators.</p></div>{data?.length?<div className="cover-grid">{data.map(x=><Link className="title-card" key={x.id} href={`/series/${x.slug}`}><div className="cover">{x.cover_path?<img src={x.cover_path} alt={x.title}/>:<span>Cover coming soon</span>}</div><h3>{x.title}</h3><p>{x.genre}</p></Link>)}</div>:<div className="empty-state"><h2>No manga published yet</h2><p>New titles will appear here when creators publish them.</p></div>}</>;}
