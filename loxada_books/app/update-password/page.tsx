@@ -5,12 +5,13 @@ export default async function UpdatePasswordPage({searchParams}:{searchParams:Pr
  const p=await searchParams;
  return <section className="card auth-card">
   <p className="eyebrow">SECURE YOUR ACCOUNT</p>
-  <h1>Choose a new password</h1>
+  <h1>Create a new password</h1>
+  <p>Choose a password with at least 8 characters, then confirm it below.</p>
   {p.error&&<p className="alert">{p.error}</p>}
   <form action={updatePassword}>
-   <label>New password<input type="password" name="password" required minLength={8} autoComplete="new-password"/></label>
-   <label>Confirm new password<input type="password" name="confirm_password" required minLength={8} autoComplete="new-password"/></label>
-   <button className="button">Update password</button>
+   <label>Create password<input type="password" name="password" required minLength={8} autoComplete="new-password" placeholder="Enter your new password"/></label>
+   <label>Password confirmation<input type="password" name="confirm_password" required minLength={8} autoComplete="new-password" placeholder="Re-enter your new password"/></label>
+   <button className="button">Save new password</button>
   </form>
   <p><Link href="/login">Back to log in</Link></p>
  </section>;
