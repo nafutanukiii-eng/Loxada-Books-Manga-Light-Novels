@@ -1,4 +1,30 @@
 @import '../assets/site.css';
 
-/* Next.js app shell additions; original Loxada palette and components stay in site.css. */
-.app-shell{min-height:100vh;display:flex;flex-direction:column}.app-main{width:min(1280px,100% - 56px);margin:30px auto 56px;flex:1}.app-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.app-nav a{font-size:14px;color:var(--muted)}.app-nav a:hover{color:var(--terra-dark)}.auth-card{max-width:460px;margin:54px auto}.auth-card form{display:grid;gap:14px}.auth-card input{width:100%}.catalog-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.catalog-toolbar input,.catalog-toolbar select{max-width:320px}.catalog-empty{padding:54px 24px;text-align:center}.catalog-empty h2{margin:0 0 8px}.catalog-empty p{color:var(--muted)}.site-brand{font:600 23px var(--font-display);color:var(--ink)}.site-brand span{color:var(--terra)}.app-footer{border-top:1px solid var(--line);padding:22px 28px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* Next.js app shell additions; preserve the original Loxada visual system. */
+.app-shell{min-height:100vh;display:flex;flex-direction:column}
+.app-main{width:min(1280px,100% - 56px);margin:30px auto 56px;flex:1}
+.app-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.app-nav a{font-size:14px;color:var(--muted)}
+.app-nav a:hover{color:var(--terra-dark)}
+.auth-card{max-width:460px;margin:54px auto}
+.auth-card form{display:grid;gap:14px}
+.auth-card input{width:100%}
+.catalog-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.catalog-toolbar input,.catalog-toolbar select{max-width:320px}
+.catalog-empty{padding:54px 24px;text-align:center}
+.catalog-empty h2{margin:0 0 8px}
+.catalog-empty p{color:var(--muted)}
+.site-brand{font:600 23px var(--font-display);color:var(--ink)}
+.site-brand span{color:var(--terra)}
+.app-footer{border-top:1px solid var(--line);padding:22px 28px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Homepage hero: this page has one text column, not a cover + text pair. */
+.banner-inner{grid-template-columns:minmax(0,1fr);width:100%}
+.banner-inner>div{width:100%;max-width:760px;min-width:0}
+.banner h1{max-width:18ch;text-wrap:balance}
+.banner-syn{max-width:620px}
+@media(max-width:700px){
+  .app-main{width:calc(100% - 28px);margin-top:20px}
+  .banner-inner{padding:22px}
+  .banner h1{font-size:clamp(2rem,9vw,2.8rem)}
+}
