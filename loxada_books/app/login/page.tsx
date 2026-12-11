@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import { signIn } from '../(auth)/actions';
+export default async function LoginPage({searchParams}:{searchParams:Promise<{error?:string;message?:string}>}) { const p=await searchParams; return <section className="card auth-card"><p className="eyebrow">WELCOME BACK</p><h1>Log in</h1>{p.error&&<p className="alert">{p.error}</p>}{p.message&&<p className="notice">{p.message}</p>}<form action={signIn}><label>Email<input type="email" name="email" required autoComplete="email"/></label><label>Password<input type="password" name="password" required autoComplete="current-password"/></label><button className="button">Log in</button></form><p>New to Loxada? <Link href="/signup">Create an account</Link></p></section>; }
