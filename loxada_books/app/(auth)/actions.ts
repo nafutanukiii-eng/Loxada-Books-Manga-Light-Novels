@@ -49,7 +49,7 @@ export async function requestPasswordReset(formData: FormData) {
   if (!email) redirect('/forgot-password?error=' + encodeURIComponent('Enter your email address.'));
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${getSiteUrl()}/auth/callback?next=/update-password`,
+    redirectTo: `${getSiteUrl()}/auth/confirm?next=/update-password`,
   });
   if (error) redirect('/forgot-password?error=' + encodeURIComponent(error.message));
   redirect('/forgot-password?message=' + encodeURIComponent('If an account exists for that email, a password reset link has been sent. Check your inbox, including Spam.'));
