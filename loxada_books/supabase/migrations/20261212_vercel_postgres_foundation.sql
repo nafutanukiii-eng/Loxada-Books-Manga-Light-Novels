@@ -344,13 +344,12 @@ exception when duplicate_object then null; end $$;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values
  ('loxada-covers','loxada-covers',true,12582912,array['image/jpeg','image/png','image/webp']),
- ('loxada-pages','loxada-pages',true,12582912,array['image/jpeg','image/png','image/webp']),
+ ('loxada-pages','loxada-pages',false,12582912,array['image/jpeg','image/png','image/webp']),
  ('loxada-digital','loxada-digital',false,52428800,array['application/pdf','application/epub+zip','application/zip'])
 on conflict(id) do nothing;
 
 drop policy if exists "public read loxada covers" on storage.objects;
 create policy "public read loxada covers" on storage.objects for select to anon,authenticated using(bucket_id='loxada-covers');
-drop policy if exists "public read loxada pages" on storage.objects;
-create policy "public read loxada pages" on storage.objects for select to anon,authenticated using(bucket_id='loxada-pages');
+-- Chapter pages are private: issue short-lived signed URLs only after checking access entitlement.
 -- Uploads are intentionally not granted broadly. App server checks author ownership/admin role
 -- and uses a server-only secret for uploads; never expose that secret in client code.
