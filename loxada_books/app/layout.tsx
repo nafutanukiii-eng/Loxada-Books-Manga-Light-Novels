@@ -42,6 +42,7 @@ export default async function RootLayout({
                   <div className="side-sep" />
                   <div className="side-group">
                     <p className="eyebrow" style={{ padding: '0 12px' }}>YOUR SPACE</p>
+                    <Link className="side-main" href="/library">▣ <span>My Library</span></Link>
                     <Link className="side-main" href="/creator">✎ <span>Creator Studio</span></Link>
                   </div>
                 </>
@@ -68,6 +69,7 @@ export default async function RootLayout({
                 {user ? (
                   <>
                     <span className="muted" title={user.email ?? ''}>{user.email}</span>
+                    <Link className="button button-sm button-ghost" href="/library">My Library</Link>
                     <Link className="button button-sm button-ghost" href="/creator">My workspace</Link>
                     <form action="/auth/signout" method="post">
                       <button className="button button-sm button-ghost" type="submit">Sign out</button>
