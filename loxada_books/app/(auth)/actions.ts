@@ -6,7 +6,8 @@ import { createClient } from '@/lib/supabase/server';
 const PRODUCTION_SITE_URL = 'https://loxadabooksmangalightnovels-ruddy.vercel.app';
 
 function getSiteUrl() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const previewHost = process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_URL : undefined;
+  const configured = previewHost ? `https://${previewHost}` : process.env.NEXT_PUBLIC_SITE_URL?.trim();
   const value = configured || PRODUCTION_SITE_URL;
   try {
     const url = new URL(value);
@@ -22,7 +23,7 @@ export async function signIn(formData: FormData) {
   if (!email || !password) redirect('/login?error=' + encodeURIComponent('Enter your email and password.'));
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) redirect('/login?error=' + encodeURIComponent(error.message));
+  if (error) redirect('/login?error=' + encodeURIComponent('Unable to sign in. Check your credentials and email verification, or try again later.'));
   redirect('/');
 }
 
@@ -30,7 +31,8 @@ export async function signUp(formData: FormData) {
   const display_name = String(formData.get('display_name') || '').trim();
   const email = String(formData.get('email') || '').trim();
   const password = String(formData.get('password') || '');
-  if (!display_name) redirect('/signup?error=' + encodeURIComponent('Enter a display name.'));
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect('/signup?error=' + encodeURIComponent('Enter a valid email address.'));
+  if (!display_name || display_name.length > 100) redirect('/signup?error=' + encodeURIComponent('Enter a display name.'));
   if (password.length < 8) redirect('/signup?error=' + encodeURIComponent('Password must be at least 8 characters.'));
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({
