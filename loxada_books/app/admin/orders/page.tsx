@@ -1,0 +1,2 @@
+import {createClient} from '@/lib/supabase/server';
+export default async function Orders(){const sb=await createClient();const {data,error}=await sb.from('orders').select('id,order_number,total,order_status,payment_status').order('created_at',{ascending:false});return <section className="checkout-panel"><h2>Orders</h2>{error?<p>Unable to load orders.</p>:!data?.length?<p>No visible orders.</p>:data.map(o=><article key={o.id}><strong>{o.order_number}</strong><p>₱{Number(o.total).toFixed(2)} · {o.order_status} · {o.payment_status}</p></article>)}</section>}
