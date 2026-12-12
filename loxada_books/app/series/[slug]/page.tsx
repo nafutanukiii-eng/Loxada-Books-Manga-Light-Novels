@@ -28,7 +28,7 @@ export default async function SeriesPage({ params, searchParams }: { params: Pro
     {search.message && <p className="empty-state">{search.message}</p>}
     {search.error && <p className="alert">{search.error}</p>}
     <section className="card detail">
-      <div className="cover big">{series.cover_path ? <img src={series.cover_path} alt={series.title}/> : <span>Cover coming soon</span>}</div>
+      <div className="cover big">{series.cover_path ? <img src={/^https?:\/\//i.test(series.cover_path)?series.cover_path:supabase.storage.from('loxada-covers').getPublicUrl(series.cover_path).data.publicUrl} alt={series.title}/> : <span>Cover coming soon</span>}</div>
       <div>
         <p className="eyebrow">{isNovel ? 'LIGHT NOVEL' : 'MANGA'}{series.genre ? ' · ' + series.genre : ''}</p>
         <h1>{series.title}</h1>
