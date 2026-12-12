@@ -18,6 +18,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" /></head>
       <body>
         <div className="app-shell">
           <a className="skip-link" href="#main-content">Skip to content</a>
@@ -31,27 +32,14 @@ export default async function RootLayout({
             </div>
 
             <nav>
-              <div className="side-group">
-                <Link className="side-main" href="/">⌂ <span>Discover</span></Link>
-                <Link className="side-main" href="/manga">▤ <span>Manga</span></Link>
-                <Link className="side-main" href="/light-novels">▧ <span>Light Novels</span></Link>
-              </div>
-
-              {user && (
-                <>
-                  <div className="side-sep" />
-                  <div className="side-group">
-                    <p className="eyebrow" style={{ padding: '0 12px' }}>YOUR SPACE</p>
-                    <Link className="side-main" href="/library">▣ <span>My Library</span></Link>
-                    <Link className="side-main" href="/creator">✎ <span>Creator Studio</span></Link>
-                  </div>
-                </>
-              )}
-            </nav>
+<div className="side-group"><Link className="side-main" href="/">⌂ <span>Home</span></Link></div>
+<div className="side-group"><Link className="side-main" href={user?'/library':'/login'}>▣ <span>Library</span></Link>{!user&&<><Link className="side-sub" href="/login">Log in</Link><Link className="side-sub" href="/signup">Create account</Link></>}</div>
+<div className="side-group"><Link className="side-main" href="/manga">▤ <span>Titles</span></Link><Link className="side-sub" href="/manga">Advanced search</Link><Link className="side-sub" href="/manga">Manga</Link><Link className="side-sub" href="/light-novels">Light novels</Link></div>
+{user&&<div className="side-group"><Link className="side-main" href="/creator">✎ <span>Creator studio</span></Link></div>}
+</nav>
 
             <div className="side-foot">
-              <b>Stories worth staying for.</b>
-              <div>Manga · Light Novels · Independent Creators</div>
+              Powered by <b>Next.js</b> · <b>Supabase</b> · <b>Vercel</b><br/>© {new Date().getFullYear()} Loxada Books
             </div>
           </aside>
 
@@ -62,18 +50,13 @@ export default async function RootLayout({
                   <span className="brand-mark">L</span>
                   <span className="brand-name">Loxada <b>Books</b></span>
                 </Link>
-                <span className="eyebrow">MANGA & LIGHT NOVELS</span>
+                
               </div>
 
-              <div className="topbar-right">
+              <div className="topbar-right"><form className="searchbar" action="/manga" method="get" role="search"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Search" aria-label="Search titles"/></form>
                 {user ? (
                   <>
-                    <span className="muted" title={user.email ?? ''}>{user.email}</span>
-                    <Link className="button button-sm button-ghost" href="/library">My Library</Link>
-                    <Link className="button button-sm button-ghost" href="/creator">My workspace</Link>
-                    <form action="/auth/signout" method="post">
-                      <button className="button button-sm button-ghost" type="submit">Sign out</button>
-                    </form>
+                    <details className="menu-wrap account-wrap"><summary className="avatar-button" aria-label="Open account menu"><span className="avatar-circle">{(user.email||'U').slice(0,1).toUpperCase()}</span></summary><div className="dropdown-menu account-menu" style={{display:'block'}}><div className="account-menu-head"><strong>{user.email}</strong></div><Link href="/library">My library</Link><Link href="/creator">Creator studio</Link><div className="menu-divider"/><form action="/auth/signout" method="post"><button type="submit" className="menu-logout">Log out</button></form></div></details>
                   </>
                 ) : (
                   <>
