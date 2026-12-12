@@ -1,0 +1,2 @@
+import {createClient} from '@/lib/supabase/server';
+export default async function Products(){const sb=await createClient();const {data,error}=await sb.from('products').select('id,title,price,stock,status').order('title');return <section className="checkout-panel"><h2>Product inventory</h2>{error?<p>Unable to load products.</p>:data?.map(p=><article key={p.id}><strong>{p.title}</strong><p>₱{Number(p.price).toFixed(2)} · {p.stock} copies · {p.status}</p></article>)}</section>}
