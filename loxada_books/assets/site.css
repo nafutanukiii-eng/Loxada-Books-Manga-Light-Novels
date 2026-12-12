@@ -514,3 +514,31 @@ dd.co-grand{color:var(--shop)!important;font-size:1.7rem;line-height:1.2}
 .product-reviews article{align-items:flex-start;padding:.9rem 0;border-bottom:1px solid var(--line, #eee)}
 .product-reviews article p{margin:.4rem 0}
 .review-form{display:grid;gap:.8rem;max-width:620px;margin-top:1rem}
+
+
+/* Loxada reading experience */
+.reader-shell{max-width:1000px;margin:0 auto}
+.reader-head{margin:10px 0 18px}
+.reader-head h1{margin-bottom:6px}
+.reader-tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.reader-tools label{display:flex;align-items:center;gap:8px}
+.reader-tools select,.reader-tools input[type=range]{max-width:180px}
+.reader-pages{width:100%;min-height:240px;display:flex;align-items:center;justify-content:center;background:#211f1d;border-radius:var(--radius-lg);overflow:hidden}
+.reader-pages .page-img{width:auto;max-width:100%;max-height:calc(100vh - 230px);object-fit:contain}
+.reader-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
+.reader-nav a{padding:10px 16px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--card-2);font-weight:600;font-size:14px}
+.reader-nav a.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+.novel-reader{max-width:860px;margin:18px auto;padding:20px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fffdf8;color:#342d28}
+.novel-reader.novel-sepia{background:#f1e5d0;color:#493b2c;border-color:#dfc9a9}
+.novel-reader.novel-night{background:#1e1e1e;color:#ece6df;border-color:#39332e}
+.novel-content{max-width:68ch;margin:28px auto;line-height:1.9;white-space:normal;overflow-wrap:anywhere}
+.novel-content p{margin:0 0 1.35em}
+.novel-reader .reader-nav a{color:inherit;border-color:currentColor;background:transparent}
+.novel-reader .reader-nav a.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+.reader-progress{padding:8px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:700px){
+  .reader-pages{border-radius:8px}
+  .reader-pages .page-img{max-height:calc(100vh - 260px)}
+  .novel-reader{padding:14px}
+  .reader-nav{justify-content:center}
+}
