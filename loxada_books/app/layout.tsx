@@ -16,6 +16,7 @@ export default async function RootLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
+  const {data:profile}=user?await supabase.from('profiles').select('role,status').eq('id',user.id).maybeSingle():{data:null};
   return (
     <html lang="en">
       <head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" /></head>
@@ -37,6 +38,7 @@ export default async function RootLayout({
 <div className="side-group"><Link className="side-main" href="/manga">▤ <span>Titles</span></Link><Link className="side-sub" href="/manga">Advanced search</Link><Link className="side-sub" href="/manga">Manga</Link><Link className="side-sub" href="/light-novels">Light novels</Link></div>
 <div className="side-group"><Link className="side-main" href="/shop">▣ <span>Bookstore</span></Link><Link className="side-sub" href="/cart">Shopping cart</Link></div>
 {user&&<div className="side-group"><Link className="side-main" href="/creator">✎ <span>Creator studio</span></Link></div>}
+{profile?.role==='admin'&&profile.status==='active'&&<div className="side-group"><Link className="side-main" href="/admin">⚙ <span>Administration</span></Link></div>}
 </nav>
 
             <div className="side-foot">
