@@ -9,7 +9,8 @@ function getSiteUrl() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   const value = configured || PRODUCTION_SITE_URL;
   try {
-    return new URL(value).origin;
+    const url = new URL(value);
+    return url.protocol === 'https:' && !['localhost','127.0.0.1','[::1]'].includes(url.hostname) ? url.origin : PRODUCTION_SITE_URL;
   } catch {
     return PRODUCTION_SITE_URL;
   }
@@ -65,5 +66,6 @@ export async function updatePassword(formData: FormData) {
   if (!user) redirect('/forgot-password?error=' + encodeURIComponent('Your reset session is missing or expired. Request a new reset link.'));
   const { error } = await supabase.auth.updateUser({ password });
   if (error) redirect('/update-password?error=' + encodeURIComponent(error.message));
+  await supabase.auth.signOut();
   redirect('/login?message=' + encodeURIComponent('Your password has been updated. You can now log in.'));
 }
