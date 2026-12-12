@@ -26,11 +26,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="banner">
+      <div className="market-search"><form action="/manga" method="get"><input name="q" aria-label="Search manga" placeholder="Search manga, titles and genres"/><button className="button" type="submit">Search</button></form><nav aria-label="Explore"><Link href="/manga">Manga</Link><Link href="/light-novels">Light novels</Link><Link href="/shop">Book shop</Link><Link href="/library">My library</Link></nav></div><section className="banner">
         <div className="banner-inner">
           <div>
             <p className="eyebrow">WELCOME TO LOXADA BOOKS</p>
-            <h1>Stories worth staying for.</h1>
+            <h1>Discover your next obsession.</h1>
             <p className="banner-syn">Discover manga, light novels, and independent stories. Find your next favorite, build your reading shelf, and pick up right where you left off.</p>
             <div className="banner-actions">
               <Link className="button" href="/manga">Explore manga</Link>
