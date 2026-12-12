@@ -35,6 +35,7 @@ export default async function RootLayout({
 <div className="side-group"><Link className="side-main" href="/">⌂ <span>Home</span></Link></div>
 <div className="side-group"><Link className="side-main" href={user?'/library':'/login'}>▣ <span>Library</span></Link>{!user&&<><Link className="side-sub" href="/login">Log in</Link><Link className="side-sub" href="/signup">Create account</Link></>}</div>
 <div className="side-group"><Link className="side-main" href="/manga">▤ <span>Titles</span></Link><Link className="side-sub" href="/manga">Advanced search</Link><Link className="side-sub" href="/manga">Manga</Link><Link className="side-sub" href="/light-novels">Light novels</Link></div>
+<div className="side-group"><Link className="side-main" href="/shop">▣ <span>Bookstore</span></Link></div>
 {user&&<div className="side-group"><Link className="side-main" href="/creator">✎ <span>Creator studio</span></Link></div>}
 </nav>
 
