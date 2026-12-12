@@ -15,7 +15,7 @@ export default async function LibraryPage() {
       .select('series_id,created_at,manga_series!series_follows_series_id_fkey(id,title,slug,series_type,cover_path,publication_status)')
       .eq('user_id', user.id).order('created_at', { ascending: false }),
     supabase.from('reading_progress')
-      .select('series_id,page_number,updated_at,manga_series!reading_progress_series_id_fkey(id,title,slug,series_type,cover_path),chapters!reading_progress_chapter_id_fkey(chapter_number,title)')
+      .select('series_id,chapter_id,page_number,updated_at,manga_series!reading_progress_series_id_fkey(id,title,slug,series_type,cover_path),chapters!reading_progress_chapter_id_fkey(chapter_number,title)')
       .eq('user_id', user.id).order('updated_at', { ascending: false }).limit(20),
   ]);
 
@@ -46,11 +46,11 @@ export default async function LibraryPage() {
       {progress.map((entry: any) => {
         const series = entry.manga_series, chapter = entry.chapters;
         if (!series) return null;
-        return <article className="chapter-row" key={entry.series_id}>
-          <div><strong>{series.title}</strong><p className="cr-syn">Chapter {chapter?.chapter_number ?? '—'}{chapter?.title ? ' · ' + chapter.title : ''}</p></div>
-          <span className="muted">Page {entry.page_number}</span>
-        </article>;
+        return <Link className="chapter-row" href={`/read/manga/${entry.chapter_id}?page=${entry.page_number}`} key={entry.series_id}>
+          <div className="cr-top"><strong>{series.title}</strong><span className="muted">Page {entry.page_number}</span></div>
+          <div className="cr-bottom"><span>Chapter {chapter?.chapter_number ?? '—'}{chapter?.title ? ' · ' + chapter.title : ''}</span><span className="muted">Continue reading →</span></div>
+        </Link>;
       })}
-    </div> : <div className="empty-state"><p>Your reading progress will appear here when you start reading.</p></div>}
+    </div> : <div className="empty-state"><p>Your manga reading progress will appear here when you start reading.</p></div>}
   </>;
 }
