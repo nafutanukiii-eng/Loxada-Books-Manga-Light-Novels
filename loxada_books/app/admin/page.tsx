@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Admin(){return <div className="lox-discovery"><Link href="/admin/products"><strong>Products and inventory</strong><small>Manage prices and stock</small></Link><Link href="/admin/orders"><strong>Order management</strong><small>Review demo purchases</small></Link><Link href="/admin/analytics"><strong>Business intelligence</strong><small>Review sales activity</small></Link></div>}
