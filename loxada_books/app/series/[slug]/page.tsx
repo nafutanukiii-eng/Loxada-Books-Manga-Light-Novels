@@ -5,7 +5,7 @@ import { followSeries } from '../actions';
 
 export const dynamic = 'force-dynamic';
 
-export default async function SeriesPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ message?: string; error?: string }> }) {
+export default async function SeriesPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ message?: string; error?: string; sort?: string }> }) {
   const { slug } = await params;
   const supabase = await createClient();
   const search = await searchParams;
@@ -21,7 +21,7 @@ export default async function SeriesPage({ params, searchParams }: { params: Pro
   const { data: chapters } = await supabase.from(table)
     .select('id,chapter_number,title,synopsis,access_type,created_at')
     .eq('series_id', series.id).eq('status', 'published')
-    .order('chapter_number', { ascending: true });
+    .order('chapter_number', { ascending: search.sort === 'asc' });
 
   return <>
     <p className="crumbs"><Link href="/">Discover</Link> / <Link href={isNovel ? '/light-novels' : '/manga'}>{isNovel ? 'Light Novels' : 'Manga'}</Link> / <b>{series.title}</b></p>
@@ -38,15 +38,17 @@ export default async function SeriesPage({ params, searchParams }: { params: Pro
         {!user && <Link className="button button-ghost" href="/login">Log in to save this series</Link>}
       </div>
     </section>
-    <section className="sectionhead"><h2>Chapters</h2></section>
-    {chapters?.length ? <div className="card">
+    <div className="series-workspace"><aside className="series-meta"><h2>Title information</h2><h3>Genres</h3><div className="series-tags">{(series.genre||"Uncategorized").split(/[,/]/).map((g:string)=><span key={g}>{g.trim()}</span>)}</div><h3>Format</h3><p>{isNovel?"Light novel":"Manga"}</p><h3>Publication</h3><p>Published</p><Link href="/shop">Browse bookstore</Link></aside><section className="series-chapters"><div className="sectionhead"><h2>Chapters</h2><Link href={`/series/${series.slug}?sort=${search.sort==="asc"?"desc":"asc"}`}>{search.sort==="asc"?"Oldest first ↑":"Newest first ↓"}</Link></div>
+    {chapters?.length ? <div className="series-chapter-list">
       {chapters.map((chapter) => <Link className="chapter-row" key={chapter.id} href={`/read/${isNovel ? 'novel' : 'manga'}/${chapter.id}`}>
         <div className="cr-top">
           <span className="cr-title">Chapter {chapter.chapter_number}{chapter.title ? ' — ' + chapter.title : ''}</span>
           <span className={`pill ${chapter.access_type === 'paid' ? 'pill-paid' : 'pill-free'}`}>{chapter.access_type === 'paid' ? 'Paid' : 'Free'}</span>
         </div>
+        <div className="cr-bottom"><time dateTime={chapter.created_at}>{new Date(chapter.created_at).toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"})}</time></div>
         {chapter.synopsis && <div className="cr-bottom"><span className="muted">{chapter.synopsis}</span></div>}
       </Link>)}
     </div> : <div className="empty-state"><h2>No chapters yet</h2><p>The creator hasn't published any chapters for this series.</p></div>}
+    </section></div>
   </>;
 }
