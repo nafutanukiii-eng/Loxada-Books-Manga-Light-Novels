@@ -57,7 +57,7 @@ export default async function RootLayout({
               <div className="topbar-right"><form className="searchbar" action="/manga" method="get" role="search"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Search" aria-label="Search titles"/></form>
                 {user ? (
                   <>
-                    <details className="menu-wrap account-wrap"><summary className="avatar-button" aria-label="Open account menu"><span className="avatar-circle">{(user.email||'U').slice(0,1).toUpperCase()}</span></summary><div className="dropdown-menu account-menu" style={{display:'block'}}><div className="account-menu-head"><strong>{user.email}</strong></div><Link href="/library">My library</Link><Link href="/creator">Creator studio</Link><div className="menu-divider"/><form action="/auth/signout" method="post"><button type="submit" className="menu-logout">Log out</button></form></div></details>
+                    <details className="menu-wrap account-wrap"><summary className="avatar-button" aria-label="Open account menu"><span className="avatar-circle">{(user.email||'U').slice(0,1).toUpperCase()}</span></summary><div className="dropdown-menu account-menu" style={{display:'block'}}><div className="account-menu-head"><strong>{user.email}</strong></div><Link href="/library">My library</Link><Link href="/orders">My Purchases</Link><Link href="/creator">Creator studio</Link><div className="menu-divider"/><form action="/auth/signout" method="post"><button type="submit" className="menu-logout">Log out</button></form></div></details>
                   </>
                 ) : (
                   <>
